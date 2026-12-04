@@ -1,0 +1,3 @@
+ALTER TABLE public.legislation ADD COLUMN source_url text, ADD COLUMN gazette_reference text, ADD COLUMN published_date date, ADD COLUMN source_verified_at timestamptz, ADD COLUMN source_sha256 text, ADD COLUMN commencement_date date, ADD COLUMN commencement_note text, ADD COLUMN text_scope text, ADD COLUMN is_verified_source boolean NOT NULL DEFAULT false;
+COMMENT ON COLUMN public.legislation.effective_date IS 'Legacy required date; for sourced historical records may hold publication date when commencement is not verified. Use commencement_date and commencement_note instead.';
+CREATE INDEX legislation_verified_source_idx ON public.legislation (is_verified_source, enacted_year DESC);

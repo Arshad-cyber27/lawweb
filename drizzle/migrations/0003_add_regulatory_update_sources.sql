@@ -1,0 +1,1 @@
+ALTER TABLE public.regulatory_updates ADD COLUMN source_url text, ADD COLUMN gazette_reference text, ADD COLUMN is_verified_source boolean NOT NULL DEFAULT false;
